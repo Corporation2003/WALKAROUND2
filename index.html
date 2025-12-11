@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPC Bus Driver Training | Walkaround Check</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #2E7D32;
+            --dark-green: #1B5E20;
+            --light-green: #4CAF50;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --medium-gray: #E0E0E0;
+            --dark-gray: #424242;
+            --text-dark: #212121;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 60px;
+            margin-right: 15px;
+        }
+        
+        .company-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+        
+        .company-name span {
+            font-weight: 300;
+            color: var(--dark-gray);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-green);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-green);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.8)), url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary-green);
+            padding: 15px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--light-gray);
+            transform: translateY(-3px);
+        }
+        
+        /* Main Content Sections */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--dark-green);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-green);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .video-section {
+            background-color: var(--light-gray);
+        }
+        
+        .video-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+        
+        .video-item {
+            flex: 1;
+            min-width: 300px;
+            max-width: 560px;
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .video-title {
+            padding: 20px;
+            background-color: var(--primary-green);
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .video-wrapper {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .video-wrapper iframe {
+            width: 100%;
+            height: 315px;
+            border-radius: 4px;
+        }
+        
+        /* Training Material Section */
+        .download-section {
+            background-color: var(--white);
+        }
+        
+        .download-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+        
+        .download-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .download-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .download-header {
+            padding: 25px;
+            background-color: var(--primary-green);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .download-body {
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .download-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+        
+        .download-button {
+            display: inline-block;
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        .download-button:hover {
+            background-color: var(--dark-green);
+        }
+        
+        /* Walkaround Sections */
+        .walkaround-section {
+            background-color: var(--light-gray);
+        }
+        
+        .walkaround-container {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+        
+        .walkaround-item {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .walkaround-header {
+            padding: 20px 30px;
+            background-color: var(--primary-green);
+            color: var(--white);
+            font-size: 1.4rem;
+        }
+        
+        .walkaround-body {
+            padding: 30px;
+        }
+        
+        .walkaround-body h3 {
+            color: var(--dark-green);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .walkaround-body p {
+            margin-bottom: 20px;
+        }
+        
+        .checklist {
+            list-style-type: none;
+            margin: 20px 0;
+        }
+        
+        .checklist li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--medium-gray);
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+        
+        .checklist i {
+            color: var(--primary-green);
+            margin-right: 15px;
+            margin-top: 3px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-green);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        .footer-logo {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo img {
+            height: 70px;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--light-green);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--light-green);
+        }
+        
+        .footer-contact {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-contact h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--light-green);
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info i {
+            margin-right: 15px;
+            color: var(--light-green);
+            width: 20px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .video-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .video-item {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-container {
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 25px;
+                right: 20px;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0 0 15px 0;
+            }
+            
+            .header-container {
+                flex-direction: row;
+                justify-content: flex-start;
+            }
+            
+            .logo-container {
+                margin-bottom: 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .walkaround-header {
+                font-size: 1.2rem;
+                padding: 15px 20px;
+            }
+            
+            .walkaround-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="https://slategrey-stinkbug-965261.hostingersite.com/cpc/Logo.png" alt="CPC Bus Driver Training Logo" class="logo">
+                <div class="company-name">CPC TRAINING <span>| IRELAND</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#videos">Training Videos</a></li>
+                    <li><a href="#materials">Training Materials</a></li>
+                    <li><a href="#walkaround">Walkaround Guide</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Professional Bus Driver Walkaround Check Training</h1>
+            <p>Comprehensive CPC training for bus drivers in Ireland. Master the essential walkaround check procedures to ensure safety, compliance, and professionalism on the road.</p>
+            <a href="#walkaround" class="cta-button">Start Learning Now</a>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section" id="videos">
+        <div class="container">
+            <h2 class="section-title">Driver Walkaround Check Training Videos</h2>
+            <div class="video-container">
+                <div class="video-item">
+                    <div class="video-title">DRIVER WALKAROUND CHECK FOR CPC 1</div>
+                    <div class="video-wrapper">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/yDgA_Q-C8eo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="video-item">
+                    <div class="video-title">DRIVER WALKAROUND CHECK FOR CPC 2</div>
+                    <div class="video-wrapper">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/suQZR0TT41Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download-section" id="materials">
+        <div class="container">
+            <h2 class="section-title">Download Training Materials</h2>
+            <div class="download-container">
+                <div class="download-card">
+                    <div class="download-header">
+                        <h3>WALKAROUND CHECK GUIDE</h3>
+                    </div>
+                    <div class="download-body">
+                        <div class="download-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <p>Complete walkaround check procedure guide for CPC bus drivers. Detailed step-by-step instructions with visual references.</p>
+                        <a href="https://slategrey-stinkbug-965261.hostingersite.com/cpc/CPC Bus Driver Walkaround Check Taining.pdf" class="download-button" target="_blank">
+                            <i class="fas fa-download"></i> Download PDF
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="download-card">
+                    <div class="download-header">
+                        <h3>DRIVER CPC STUDY GUIDE</h3>
+                    </div>
+                    <div class="download-body">
+                        <div class="download-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <p>Comprehensive bus driver CPC questions and answers. Prepare for your certification with this detailed study guide.</p>
+                        <a href="https://slategrey-stinkbug-965261.hostingersite.com/cpc/Driver_CPC_Bus_Study_Guide.pdf" class="download-button" target="_blank">
+                            <i class="fas fa-download"></i> Download PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Walkaround Sections -->
+    <section class="walkaround-section" id="walkaround">
+        <div class="container">
+            <h2 class="section-title">Complete Walkaround Check Procedure</h2>
+            <div class="walkaround-container">
+                <!-- Front of Vehicle Section -->
+                <div class="walkaround-item">
+                    <div class="walkaround-header">
+                        FRONT OF VEHICLE CHECK
+                    </div>
+                    <div class="walkaround-body">
+                        <p>When you start your walkaround check for the CPC Bus Test, begin at the front of the bus. Stand at a safe distance where you can see the whole front of the vehicle.</p>
+                        <p>You should say something along these lines to the tester, while clearly pointing to each item:</p>
+                        
+                        <h3>Items to Check:</h3>
+                        <ul class="checklist">
+                            <li><i class="fas fa-check-circle"></i> <strong>Windscreen:</strong> Check for cracks, chips, and cleanliness. Ensure it provides an unobstructed view.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Mirrors:</strong> Inspect all mirrors for cracks, proper adjustment, and clean reflective surface.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Discs:</strong> Verify that all required discs (tax, insurance, etc.) are present, valid, and clearly displayed.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Number Plate:</strong> Ensure it's clean, legible, properly lit, and securely attached.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Wipers:</strong> Check wiper blades for wear and ensure they clear the windscreen effectively.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Spare Wheel:</strong> Confirm the spare wheel is present, properly inflated, and secure in its storage location.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Engine Oil Check Section -->
+                <div class="walkaround-item">
+                    <div class="walkaround-header">
+                        ENGINE OIL CHECK
+                    </div>
+                    <div class="walkaround-body">
+                        <h3>Location: Engine compartment</h3>
+                        
+                        <h3>Procedure:</h3>
+                        <ul class="checklist">
+                            <li><i class="fas fa-oil-can"></i> <strong>Locate the dipstick</strong> (oil level indicator)</li>
+                            <li><i class="fas fa-oil-can"></i> <strong>Remove the dipstick and wipe it clean</strong></li>
+                            <li><i class="fas fa-oil-can"></i> <strong>Reinsert fully and remove again</strong> to check the oil level</li>
+                            <li><i class="fas fa-oil-can"></i> <strong>Oil level must be between</strong> the minimum and maximum markers</li>
+                            <li><i class="fas fa-oil-can"></i> <strong>If oil is low, locate the oil filler cap</strong> (top-up point)</li>
+                            <li><i class="fas fa-oil-can"></i> <strong>Add appropriate grade oil</strong> if required</li>
+                        </ul>
+                        
+                        <p><strong>Important:</strong> Only check when engine is cold and vehicle is on level ground for exact measurement.</p>
+                    </div>
+                </div>
+                
+                <!-- Before Entering Vehicle Section -->
+                <div class="walkaround-item">
+                    <div class="walkaround-header">
+                        BEFORE ENTERING THE VEHICLE
+                    </div>
+                    <div class="walkaround-body">
+                        <h3>VEHICLE IDENTIFICATION PLATES (Weight Plate)</h3>
+                        <p><strong>Location:</strong> Lower section of vehicle exterior (typically nearside front)</p>
+                        
+                        <p>Check the following details on the weight plate:</p>
+                        <ul class="checklist">
+                            <li><i class="fas fa-weight-hanging"></i> <strong>Gross Vehicle Weight (GVW):</strong> Confirm vehicle weight (e.g., 18 tonnes)</li>
+                            <li><i class="fas fa-ruler-combined"></i> <strong>Vehicle Length:</strong> Note the measurement (e.g., 10.23 metres)</li>
+                            <li><i class="fas fa-ruler-combined"></i> <strong>Vehicle Width:</strong> Note the measurement (e.g., 2.55 metres)</li>
+                            <li><i class="fas fa-stamp"></i> <strong>Red Seal:</strong> Verify the presence of the red seal on the weight plate</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Three Point Contact Section -->
+                <div class="walkaround-item">
+                    <div class="walkaround-header">
+                        THREE-POINT CONTACT PROCEDURE
+                    </div>
+                    <div class="walkaround-body">
+                        <h3>Essential Safety Procedure for Entering/Exiting Vehicle</h3>
+                        <ul class="checklist">
+                            <li><i class="fas fa-hands"></i> <strong>Always use three-point contact</strong> when entering or exiting the vehicle</li>
+                            <li><i class="fas fa-hands"></i> This means <strong>three limbs in contact</strong> with the vehicle at all times</li>
+                            <li><i class="fas fa-hands"></i> Examples: <strong>two hands and one foot</strong>, or <strong>two feet and one hand</strong></li>
+                            <li><i class="fas fa-hands"></i> Maintain contact until you are securely in or out of the vehicle</li>
+                            <li><i class="fas fa-hands"></i> This procedure prevents slips, trips, and falls when entering/exiting</li>
+                        </ul>
+                        
+                        <p><strong>Safety Tip:</strong> Always face the vehicle when using three-point contact. Never jump from the vehicle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-logo">
+                    <img src="https://slategrey-stinkbug-965261.hostingersite.com/cpc/Logo.png" alt="CPC Bus Driver Training Logo">
+                    <p>Providing professional CPC training for bus drivers in Ireland. Our comprehensive walkaround check training ensures safety, compliance, and professionalism on the road.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#videos">Training Videos</a></li>
+                        <li><a href="#materials">Training Materials</a></li>
+                        <li><a href="#walkaround">Walkaround Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contact Information</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>CPC Training Centre, Dublin, Ireland</div>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <div>+353 1 234 5678</div>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <div>info@cpctraining.ie</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 CPC Bus Driver Training Ireland. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+            
+            // Change icon based on menu state
+            const icon = this.querySelector('i');
+            if (nav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                // Close mobile menu if open
+                const nav = document.getElementById('mainNav');
+                const mobileBtn = document.getElementById('mobileMenuBtn');
+                const icon = mobileBtn.querySelector('i');
+                
+                if (nav.classList.contains('active')) {
+                    nav.classList.remove('active');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+                
+                // Smooth scroll to target
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add active class to nav items on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
